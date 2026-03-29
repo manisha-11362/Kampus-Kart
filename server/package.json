@@ -1,0 +1,15 @@
+{
+  "name": "kampus-kart-server",
+  "version": "1.0.0",
+  "description": "Kampus Kart backend API",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "db:seed": "node prisma/seed.js",
+    "db:generate": "prisma generate"
+  },
+  "type": "commonjs"
+}

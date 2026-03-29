@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Light Mode Tokens ─── */
+:root {
+  --bg-base: #f5f0e8;
+  --bg-surface: #fefcf7;
+  --bg-tint: #edf5ee;
+  --border: #ddd4c0;
+  --border-green: #b8d8c0;
+  --accent: #3d8a5c;
+  --accent-dark: #1a4028;
+  --accent-light: #d4ead9;
+  --accent-muted: #7a9e84;
+  --text-primary: #1a2818;
+  --text-secondary: #7a9e84;
+  --text-muted: #a09080;
+  --tag-sell-bg: #d4ead9;
+  --tag-sell-text: #1a4028;
+  --tag-rent-bg: #dbeafe;
+  --tag-rent-text: #1e40af;
+  --tag-lend-bg: #f3e8ff;
+  --tag-lend-text: #6b21a8;
+  --tag-request-bg: #fef3c7;
+  --tag-request-text: #92400e;
+}
+
+/* ─── Dark Mode Tokens ─── */
+.dark {
+  --bg-base: #1e2420;
+  --bg-surface: #222c24;
+  --bg-tint: #1a2820;
+  --border: #2e3830;
+  --border-green: #2e3830;
+  --accent: #4a9e6a;
+  --accent-dark: #5cb87a;
+  --accent-light: #1e3028;
+  --accent-muted: #4a6e54;
+  --text-primary: #e8e0d0;
+  --text-secondary: #c8c0b0;
+  --text-muted: #4a5e4c;
+  --tag-sell-bg: #1e3028;
+  --tag-sell-text: #5cb87a;
+  --tag-rent-bg: #0e2030;
+  --tag-rent-text: #60a5fa;
+  --tag-lend-bg: #1e1430;
+  --tag-lend-text: #c4b5fd;
+  --tag-request-bg: #2a1f0a;
+  --tag-request-text: #fbbf24;
+}
+
+/* ─── Base Styles ─── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-muted);
+}
