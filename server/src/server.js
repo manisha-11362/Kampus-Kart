@@ -43,6 +43,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+const authRoutes = require('./modules/auth/auth.routes');
+app.use('/api/auth', authRoutes);
+
 app.use(errorHandler);
 
 require('./socket/socket')(io);

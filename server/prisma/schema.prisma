@@ -1,13 +1,90 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  MODERATOR
+}
+
+enum OtpType {
+  SIGNUP
+  RESET
+  LOGIN
+}
+
+model User {
+  id                String    @id @default(uuid())
+  memberId          String    @unique
+  name              String
+  email             String    @unique
+  mobile            String?
+  passwordHash      String
+  role              Role      @default(USER)
+  isVerified        Boolean   @default(false)
+  isProfileComplete Boolean   @default(false)
+  isDemo            Boolean   @default(false)
+  isBanned          Boolean   @default(false)
+  avatar            String?
+  hostel            String?
+  address           String?
+  referralCode      String    @unique
+  referredBy        String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  otps              Otp[]
+  loginAttempts     LoginAttempt[]
+  wallet            Wallet?
+  refreshTokens     RefreshToken[]
+}
+
+model Otp {
+  id        String   @id @default(uuid())
+  userId    String
+  codeHash  String
+  type      OtpType
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LoginAttempt {
+  id        String   @id @default(uuid())
+  userId    String?
+  email     String
+  ip        String?
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model RefreshToken {
+  id          String   @id @default(uuid())
+  userId      String
+  tokenHash   String   @unique
+  expiresAt   DateTime
+  isRevoked   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Wallet {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  cashBalance   Int      @default(0)
+  creditBalance Int      @default(0)
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
