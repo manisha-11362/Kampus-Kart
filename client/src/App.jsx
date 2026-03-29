@@ -1,6 +1,9 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import useTheme from './hooks/useTheme';
+import ProtectedRoute from './routes/ProtectedRoute';
+import AuthPage from './pages/auth/AuthPage';
+import HomePage from './pages/dashboard/HomePage';
 
 const App = () => {
   const { theme, toggle } = useTheme();
@@ -18,50 +21,42 @@ const App = () => {
           },
         }}
       />
-      <div style={{ minHeight: '100vh', background: 'var(--bg-base)' }}>
-        <button
-          onClick={toggle}
-          style={{
-            position: 'fixed',
-            bottom: '24px',
-            right: '24px',
-            zIndex: 999,
-            width: '40px',
-            height: '40px',
-            borderRadius: '50%',
-            background: 'var(--accent)',
-            border: 'none',
-            cursor: 'pointer',
-            fontSize: '18px',
-          }}
-        >
-          {theme === 'light' ? '🌙' : '☀️'}
-        </button>
 
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                height: '100vh',
-                flexDirection: 'column',
-                gap: '8px',
-              }}>
-                <span style={{ fontSize: '32px' }}>🎓</span>
-                <h1 style={{ color: 'var(--accent)', fontSize: '24px', fontWeight: 600 }}>
-                  Kampus Kart
-                </h1>
-                <p style={{ color: 'var(--text-muted)', fontSize: '14px' }}>
-                  Phase 1 complete — server is running
-                </p>
-              </div>
-            }
-          />
-        </Routes>
-      </div>
+      <button
+        onClick={toggle}
+        title="Toggle theme"
+        style={{
+          position: 'fixed',
+          bottom: '24px',
+          right: '24px',
+          zIndex: 999,
+          width: '38px',
+          height: '38px',
+          borderRadius: '50%',
+          background: 'var(--accent)',
+          border: 'none',
+          cursor: 'pointer',
+          fontSize: '16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {theme === 'light' ? '🌙' : '☀️'}
+      </button>
+
+      <Routes>
+        <Route path="/auth" element={<AuthPage />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <HomePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </BrowserRouter>
   );
 };
