@@ -38,5 +38,33 @@ const authenticate = async (req, res, next) => {
     return error(res, 'Invalid access token', 401);
   }
 };
+const optionalAuth = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return next();
+    }
+    const token = authHeader.split(' ')[1];
+    const decoded = verifyAccessToken(token);
+    const user = await prisma.user.findUnique({
+      where: { id: decoded.userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        isVerified: true,
+        isBanned: true,
+        memberId: true,
+      },
+    });
+    if (user && !user.isBanned && user.isVerified) {
+      req.user = user;
+    }
+    next();
+  } catch {
+    next();
+  }
+};
 
-module.exports = { authenticate };
+module.exports = { authenticate, optionalAuth };

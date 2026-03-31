@@ -102,7 +102,7 @@ const verifyOtpAndActivate = async ({ email, otp, type }) => {
     await prisma.wallet.create({
       data: {
         userId: user.id,
-        creditBalance: platform.signupBonus,
+        earnedCredits: platform.signupBonus,
       },
     });
 

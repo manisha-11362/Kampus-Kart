@@ -44,7 +44,10 @@ app.get('/api/health', (req, res) => {
 });
 
 const authRoutes = require('./modules/auth/auth.routes');
+const itemRoutes = require('./modules/item/item.routes');
+
 app.use('/api/auth', authRoutes);
+app.use('/api/items', itemRoutes);
 
 app.use(errorHandler);
 

@@ -4,9 +4,11 @@ import useTheme from './hooks/useTheme';
 import ProtectedRoute from './routes/ProtectedRoute';
 import AuthPage from './pages/auth/AuthPage';
 import HomePage from './pages/dashboard/HomePage';
+import ItemDetailPage from './pages/item/ItemDetailPage';
+import AddItemPage from './pages/item/AddItemPage';
 
 const App = () => {
-  const { theme, toggle } = useTheme();
+  useTheme();
 
   return (
     <BrowserRouter>
@@ -22,36 +24,15 @@ const App = () => {
         }}
       />
 
-      <button
-        onClick={toggle}
-        title="Toggle theme"
-        style={{
-          position: 'fixed',
-          bottom: '24px',
-          right: '24px',
-          zIndex: 999,
-          width: '38px',
-          height: '38px',
-          borderRadius: '50%',
-          background: 'var(--accent)',
-          border: 'none',
-          cursor: 'pointer',
-          fontSize: '16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        {theme === 'light' ? '🌙' : '☀️'}
-      </button>
-
       <Routes>
         <Route path="/auth" element={<AuthPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/items/:id" element={<ItemDetailPage />} />
         <Route
-          path="/"
+          path="/items/new"
           element={
             <ProtectedRoute>
-              <HomePage />
+              <AddItemPage />
             </ProtectedRoute>
           }
         />
